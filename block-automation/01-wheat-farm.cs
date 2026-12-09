@@ -12,12 +12,12 @@ if (math.abs(player.getY() - y) > 1) {
 }
 if (game.blocks.canBeReplaced(x, y, z)) {
     if (game.blocks.getId(x, y - 1, z) == "minecraft:farmland") {
-        blockAutomation.useItem("wheat_seeds", "from-top");
+        blockAutomation.useItem("wheat_seeds", BlockPlacingMethod.FROM_TOP);
     }
 }
 
 if (game.blocks.getId(x, y, z) == "minecraft:wheat") {
     if (game.blocks.getIntegerTag(x, y, z, "age") == 7) {
-        blockAutomation.breakBlock();
+        blockAutomation.breakBlockAutoTool();
     }
 }
