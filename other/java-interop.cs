@@ -20,10 +20,10 @@ if (connection is null) {
 }
 
 // use vanilla classes to get command suggestions from the server
-let dispatcher = connection.getCommands();
+let suggestionBox = connection.commandSuggestions();
 let provider = connection.getSuggestionsProvider();
-let parseResults = dispatcher.parse(prefix, provider);
-let suggestionsFuture = dispatcher.getCompletionSuggestions(parseResults);
+let parseResults = suggestionBox.parse(prefix, provider);
+let suggestionsFuture = parseResults.computeSuggestions();
 
 let ticks = 0;
 while (!suggestionsFuture.isDone()) {
